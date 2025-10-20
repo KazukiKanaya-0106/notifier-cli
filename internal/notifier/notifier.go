@@ -43,7 +43,13 @@ func New(cfg Config) (*Notifier, error) {
 }
 
 func (n *Notifier) Send(ctx context.Context, p Payload) error {
-	title := "Job " + p.JobID + " completed"
+	var mark string
+	if p.ExitCode != 0 {
+		mark = "❌"
+	} else {
+		mark = "✅"
+	}
+	title := fmt.Sprintf("%s Job %s completed", mark, p.JobID)
 	if p.ExitCode != 0 {
 		title += " with errors"
 	}

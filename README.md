@@ -38,8 +38,7 @@ make build
 
 ```bash
 # 学習スクリプトの実行と完了通知
-nohup python train.py > train.log 2>&1; \
-./bin/notifyctl --dest slack --job "experiment-42" --code $? --note "ResNet50 training completed"
+nohup bash -c 'python train.py; code=$?; ./bin/notifyctl --dest slack --job "experiment-42" --code $code --note "ResNet50 training completed"' &
 ```
 
 ### 環境変数での設定
@@ -62,17 +61,19 @@ WEBHOOK_TEAMS=https://outlook.office.com/webhook/YOUR/WEBHOOK/URL
 ```bash
 ./bin/notifyctl [options]
 
+Required:
+  --job string           ジョブID (必須)
+  --slack-webhook string Slack Webhook URL (環境変数: SLACK_WEBHOOK)
+  --teams-webhook string Teams Webhook URL (環境変数: TEAMS_WEBHOOK)
+
 Options:
   --dest string          通知先: slack|teams (default "slack")
-  --job string           ジョブID (必須)
   --code int             終了コード (default 0)
   --note string          追加メモ (任意)
   --host string          ホスト名の上書き (任意、デフォルトは自動取得)
   --timeout duration     HTTPリクエストのタイムアウト (default 5s)
   --retries int          失敗時のリトライ回数 (default 3)
   --backoff duration     初期バックオフ時間 (default 1s)
-  --slack-webhook string Slack Webhook URL (環境変数: WEBHOOK_SLACK)
-  --teams-webhook string Teams Webhook URL (環境変数: WEBHOOK_TEAMS)
 ```
 
 ## 設定方法

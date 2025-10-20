@@ -43,10 +43,10 @@ func main() {
 	sw := *slackWebhook
 	tw := *teamsWebhook
 	if sw == "" {
-		sw = util.GetEnvOr("WEBHOOK_SLACK", "")
+		sw = util.GetEnvOr("SLACK_WEBHOOK", "")
 	}
 	if tw == "" {
-		tw = util.GetEnvOr("WEBHOOK_TEAMS", "")
+		tw = util.GetEnvOr("TEAMS_WEBHOOK", "")
 	}
 
 	cfg := notifier.Config{
