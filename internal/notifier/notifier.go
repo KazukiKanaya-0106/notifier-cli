@@ -49,7 +49,7 @@ func (n *Notifier) Send(ctx context.Context, p Payload) error {
 		mark = "❌"
 		status = "Failed"
 	}
-	title := fmt.Sprintf("%s Job %s — %s", mark, p.JobID, status)
+	title := fmt.Sprintf("*%s Job %s — %s*", mark, p.JobID, status)
 	text := fmt.Sprintf("Exit Code: %d\nHost: %s\nTime: %s", p.ExitCode, p.Host, p.AtRFC3339)
 	if p.Note != "" {
 		text += fmt.Sprintf("\nNote: %s", p.Note)

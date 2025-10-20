@@ -10,4 +10,4 @@ run-slack:
 
 .PHONY: run-teams
 run-teams:
-	WEBHOOK_TEAMS=$$WEBHOOK_TEAMS ./bin/$(APP) --dest teams --job exp-42 --code 0
+	TEAMS_WEBHOOK=$$TEAMS_WEBHOOK ./bin/$(APP) --dest teams --job exp-42 --code 0

@@ -34,12 +34,14 @@ make build
 ./bin/notifyctl --dest teams --job my-training-job --code 0
 ```
 
-### 機械学習タスクでの使用例
+### 機械学習タスクでの使用例（Slack Bot を使用）
 
 ```bash
 # 学習スクリプトの実行と完了通知
-nohup bash -c 'python train.py; code=$?; ./bin/notifyctl --dest slack --job "experiment-42" --code $code --note "ResNet50 training completed"' &
+nohup bash -c 'python train.py; code=$?; ./bin/notifyctl --dest slack --job "exp-42" --code $code --note "ResNet50 training completed"' &
 ```
+#### Slack Bot
+![alt text](./assets/image.png)
 
 ### 環境変数での設定
 
@@ -52,8 +54,8 @@ cp .env.example .env
 
 `.env`:
 ```
-WEBHOOK_SLACK=https://hooks.slack.com/services/YOUR/WEBHOOK/URL
-WEBHOOK_TEAMS=https://outlook.office.com/webhook/YOUR/WEBHOOK/URL
+SLACK_WEBHOOK="https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+TEAMS_WEBHOOK="https://outlook.office.com/webhook/YOUR/WEBHOOK/URL"
 ```
 
 ### コマンドラインオプション
@@ -78,10 +80,10 @@ Options:
 
 ## 設定方法
 
-Webhook URLは以下の優先順位で読み込まれます:
+Webhook URLは以下のいずれかの方法で設定します:
 
 1. コマンドライン引数 (`--slack-webhook`, `--teams-webhook`)
-2. 環境変数 (`WEBHOOK_SLACK`, `WEBHOOK_TEAMS`)
+2. 環境変数 (`SLACK_WEBHOOK`, `TEAMS_WEBHOOK`)
 3. `.env`ファイル
 
 ### Slack Webhook URLの取得
